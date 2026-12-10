@@ -71,6 +71,7 @@ const privacyDialog = privacyModal.querySelector('.privacy-dialog');
 const privacyAccept = document.querySelector('#privacy-accept');
 const privacyPass = document.querySelector('#privacy-pass');
 const contactForm = document.querySelector('#contact-form');
+const avisForm = document.querySelector('#avis-form');
 const privacyConsentKey = 'fresen-trans-privacy-consent-v1';
 let privacyConsentGranted = false;
 let pendingPrivacyAction = null;
@@ -147,43 +148,75 @@ document.querySelectorAll('[data-privacy-required]').forEach((link) => {
     });
 });
 
-contactForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!hasPrivacyConsent()) {
-        openPrivacyModal(() => contactForm.requestSubmit());
-        return;
-    }
-
-    const formStatus = document.querySelector('#contact-form-status');
-    const submitButton = contactForm.querySelector('button[type="submit"]');
-    const formData = Object.fromEntries(new FormData(contactForm).entries());
-    formData._replyto = formData.email;
-    formStatus.hidden = false;
-    formStatus.dataset.state = 'pending';
-    formStatus.textContent = 'Envoi de votre message...';
-    submitButton.disabled = true;
-
-    try {
-        const response = await fetch('https://formsubmit.co/ajax/fresentrans@gmail.com', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify(formData)
-        });
-        const result = await response.json();
-        if (!response.ok || String(result.success).toLowerCase() !== 'true') {
-            throw new Error(result.message || 'Le service de messagerie a refusé la demande.');
+const setupFormSubmit = (form, statusId, pendingMessage, successMessage) => {
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!hasPrivacyConsent()) {
+            openPrivacyModal(() => form.requestSubmit());
+            return;
         }
 
-        contactForm.reset();
-        formStatus.dataset.state = 'success';
-        formStatus.textContent = 'Votre message a été envoyé. Merci de nous avoir contactés.';
-    } catch (error) {
-        formStatus.dataset.state = 'error';
-        formStatus.textContent = 'L’envoi a échoué. Vérifiez votre connexion et réessayez.';
-    } finally {
-        submitButton.disabled = false;
-    }
-});
+        const formStatus = document.querySelector(statusId);
+        const submitButton = form.querySelector('button[type="submit"]');
+        const formData = Object.fromEntries(new FormData(form).entries());
+        if (formData.email) formData._replyto = formData.email;
+        formStatus.hidden = false;
+        formStatus.dataset.state = 'pending';
+        formStatus.textContent = pendingMessage;
+        submitButton.disabled = true;
+
+        try {
+            let response;
+            try {
+                response = await fetch('https://formsubmit.co/ajax/fresentrans@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+            } catch {
+                throw new Error(navigator.onLine
+                    ? 'Impossible de joindre le service d’envoi. Vérifiez votre connexion ou réessayez plus tard.'
+                    : 'Votre appareil semble hors connexion. Rétablissez la connexion puis réessayez.');
+            }
+
+            let result;
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error(`Le service d’envoi a renvoyé une réponse illisible (HTTP ${response.status}).`);
+            }
+            if (!response.ok || String(result?.success).toLowerCase() !== 'true') {
+                throw new Error(typeof result?.message === 'string' && result.message
+                    ? result.message
+                    : `Le service d’envoi a refusé la demande (HTTP ${response.status}).`);
+            }
+
+            form.reset();
+            formStatus.dataset.state = 'success';
+            formStatus.textContent = successMessage;
+        } catch (error) {
+            formStatus.dataset.state = 'error';
+            formStatus.textContent = error instanceof Error
+                ? `L’envoi a échoué : ${error.message}`
+                : 'L’envoi a échoué pour une raison inconnue. Réessayez plus tard.';
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+};
+
+setupFormSubmit(
+    contactForm,
+    '#contact-form-status',
+    'Envoi de votre message...',
+    'Votre message a été envoyé. Merci de nous avoir contactés.'
+);
+setupFormSubmit(
+    avisForm,
+    '#avis-form-status',
+    'Envoi de votre avis...',
+    'Votre avis a été envoyé. Merci pour votre retour.'
+);

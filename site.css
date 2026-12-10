@@ -113,6 +113,11 @@ button, input, textarea { font: inherit; }
 .faq-list details[open] summary::after { content: "−"; }
 .faq-list details p { margin: -4px 52px 18px 0; font-size: 14px; line-height: 1.6; }
 
+.avis-section { padding: 48px max(4.44vw, 24px); }
+.avis-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); align-items: center; gap: 48px; max-width: 1200px; margin: 0 auto; padding: 36px; border-radius: 8px; background: #f3f4f6; }
+.avis-panel h2 { margin: 10px 0 16px; font-size: clamp(30px, 3.2vw, 40px); font-weight: 500; line-height: 1.2; }
+.avis-panel > div > p:last-child { margin: 0; font-size: 16px; line-height: 1.6; }
+
 .contact-section { padding: 64px max(4.44vw, 24px); }
 .contact-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); align-items: center; gap: 48px; max-width: 1200px; margin: 0 auto; padding: 36px; border-radius: 8px; background: white; }
 .contact-info h2, .contact-form h2 { margin: 0; font-size: 30px; font-weight: 500; line-height: 1.25; }
@@ -219,6 +224,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     .expertise-card { min-height: 0; }
     .partner-row { width: 100%; }
     .faq { grid-template-columns: 1fr; gap: 36px; padding: 64px 24px; }
+    .avis-section { padding: 48px 24px; }
+    .avis-panel { grid-template-columns: 1fr; gap: 30px; padding: 32px 24px; }
     .contact-section { padding: 48px 24px; }
     .contact-panel { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding: 32px 24px; }
     .contact-info { text-align: center; }
@@ -242,7 +249,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 @media (max-width: 560px) {
     .hero { height: 580px; }
     .hero-content p { font-size: 16px; }
-    .about, .leadership, .services, .expertise, .partners, .faq { padding-right: 20px; padding-left: 20px; }
+    .about, .leadership, .services, .expertise, .partners, .faq, .avis-section { padding-right: 20px; padding-left: 20px; }
     .service-grid { grid-template-columns: 1fr; }
     .service-card { min-height: 220px; }
     .partners h2 { font-size: 20px; }
@@ -250,7 +257,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     .partner-row img { max-width: 120px; max-height: 70px; }
     .faq-list summary { padding-right: 54px; font-size: 18px; }
     .faq-list summary::after { width: 36px; height: 36px; }
-    .contact-panel { padding: 28px 18px; }
+    .contact-panel, .avis-panel { padding: 28px 18px; }
     .contact-form h2, .contact-info h2 { font-size: 26px; }
     .site-footer { padding: 48px 20px 24px; }
     .footer-content { gap: 16px; }
