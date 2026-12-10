@@ -18,7 +18,8 @@ button, input, textarea { font: inherit; }
 
 .hero {
     position: relative;
-    height: 660px;
+    height: max(660px, 100vh);
+    height: max(660px, 100svh);
     overflow: hidden;
     color: var(--paper);
     background: var(--navy);
@@ -51,7 +52,7 @@ button, input, textarea { font: inherit; }
 .quote-link:hover, .quote-link:focus-visible { color: var(--navy); background: var(--paper); }
 .menu-toggle { display: none; }
 .hero-content { position: absolute; top: 50%; left: 50%; width: min(900px, calc(100% - 48px)); transform: translate(-50%, -50%); text-align: center; }
-.hero-content h1 { margin: 0; font-size: clamp(34px, 7vw, 100px); font-weight: 600; line-height: 1.15; }
+.hero-content h1 { margin: 0; font-size: clamp(24px, 5.7vw, 82px); font-weight: 600; line-height: 1.15; white-space: nowrap; }
 .hero-content p { max-width: 820px; margin: 24px auto 0; font-size: 17px; line-height: 1.6; }
 
 .section-paper { background: var(--paper); }
@@ -112,11 +113,6 @@ button, input, textarea { font: inherit; }
 .faq-list summary::after { position: absolute; top: 50%; right: 0; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--ink); border-radius: 4px; content: "+"; font-size: 26px; transform: translateY(-50%); }
 .faq-list details[open] summary::after { content: "−"; }
 .faq-list details p { margin: -4px 52px 18px 0; font-size: 14px; line-height: 1.6; }
-
-.avis-section { padding: 48px max(4.44vw, 24px); }
-.avis-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); align-items: center; gap: 48px; max-width: 1200px; margin: 0 auto; padding: 36px; border-radius: 8px; background: #f3f4f6; }
-.avis-panel h2 { margin: 10px 0 16px; font-size: clamp(30px, 3.2vw, 40px); font-weight: 500; line-height: 1.2; }
-.avis-panel > div > p:last-child { margin: 0; font-size: 16px; line-height: 1.6; }
 
 .contact-section { padding: 64px max(4.44vw, 24px); }
 .contact-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); align-items: center; gap: 48px; max-width: 1200px; margin: 0 auto; padding: 36px; border-radius: 8px; background: white; }
@@ -224,8 +220,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     .expertise-card { min-height: 0; }
     .partner-row { width: 100%; }
     .faq { grid-template-columns: 1fr; gap: 36px; padding: 64px 24px; }
-    .avis-section { padding: 48px 24px; }
-    .avis-panel { grid-template-columns: 1fr; gap: 30px; padding: 32px 24px; }
     .contact-section { padding: 48px 24px; }
     .contact-panel { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding: 32px 24px; }
     .contact-info { text-align: center; }
@@ -247,9 +241,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 }
 
 @media (max-width: 560px) {
-    .hero { height: 580px; }
+    .hero { height: max(580px, 100vh); height: max(580px, 100svh); }
     .hero-content p { font-size: 16px; }
-    .about, .leadership, .services, .expertise, .partners, .faq, .avis-section { padding-right: 20px; padding-left: 20px; }
+    .about, .leadership, .services, .expertise, .partners, .faq { padding-right: 20px; padding-left: 20px; }
     .service-grid { grid-template-columns: 1fr; }
     .service-card { min-height: 220px; }
     .partners h2 { font-size: 20px; }
@@ -257,7 +251,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     .partner-row img { max-width: 120px; max-height: 70px; }
     .faq-list summary { padding-right: 54px; font-size: 18px; }
     .faq-list summary::after { width: 36px; height: 36px; }
-    .contact-panel, .avis-panel { padding: 28px 18px; }
+    .contact-panel { padding: 28px 18px; }
     .contact-form h2, .contact-info h2 { font-size: 26px; }
     .site-footer { padding: 48px 20px 24px; }
     .footer-content { gap: 16px; }

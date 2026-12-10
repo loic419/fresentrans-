@@ -71,7 +71,6 @@ const privacyDialog = privacyModal.querySelector('.privacy-dialog');
 const privacyAccept = document.querySelector('#privacy-accept');
 const privacyPass = document.querySelector('#privacy-pass');
 const contactForm = document.querySelector('#contact-form');
-const avisForm = document.querySelector('#avis-form');
 const privacyConsentKey = 'fresen-trans-privacy-consent-v1';
 let privacyConsentGranted = false;
 let pendingPrivacyAction = null;
@@ -164,6 +163,11 @@ const setupFormSubmit = (form, statusId, pendingMessage, successMessage) => {
         formStatus.dataset.state = 'pending';
         formStatus.textContent = pendingMessage;
         submitButton.disabled = true;
+        const slowRequestNotice = window.setTimeout(() => {
+            if (formStatus.dataset.state === 'pending') {
+                formStatus.textContent = 'Le service d’envoi prend plus de temps que prévu. Veuillez patienter...';
+            }
+        }, 10000);
 
         try {
             let response;
@@ -171,10 +175,9 @@ const setupFormSubmit = (form, statusId, pendingMessage, successMessage) => {
                 response = await fetch('https://formsubmit.co/ajax/fresentrans@gmail.com', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
-                    body: JSON.stringify(formData)
+                    body: new URLSearchParams(formData)
                 });
             } catch {
                 throw new Error(navigator.onLine
@@ -203,6 +206,7 @@ const setupFormSubmit = (form, statusId, pendingMessage, successMessage) => {
                 ? `L’envoi a échoué : ${error.message}`
                 : 'L’envoi a échoué pour une raison inconnue. Réessayez plus tard.';
         } finally {
+            window.clearTimeout(slowRequestNotice);
             submitButton.disabled = false;
         }
     });
@@ -213,10 +217,4 @@ setupFormSubmit(
     '#contact-form-status',
     'Envoi de votre message...',
     'Votre message a été envoyé. Merci de nous avoir contactés.'
-);
-setupFormSubmit(
-    avisForm,
-    '#avis-form-status',
-    'Envoi de votre avis...',
-    'Votre avis a été envoyé. Merci pour votre retour.'
 );
